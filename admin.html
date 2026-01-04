@@ -1,29 +1,60 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Admin | Neemuch Alert</title>
-<script src="https://cdn.tailwindcss.com"></script>
+  <title>Admin Panel | Neemuch Alert</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-900 flex items-center justify-center h-screen text-white">
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center">
 
-<div class="bg-gray-800 p-6 rounded w-96 shadow-lg">
-<h2 class="text-xl font-bold mb-4">Admin Panel</h2>
+<div class="bg-gray-800 p-6 rounded w-full max-w-md">
+  <h2 class="text-xl font-bold mb-4">Add News (Easy Form)</h2>
 
-<p class="text-sm text-gray-400 leading-6">
-👉 Add / Edit / Delete news  
-<br>👉 Open <b>data/news.json</b>  
-<br>👉 GitHub पर Edit + Commit करें  
-<br><br>
-⚠️ GitHub Pages static है  
-इसलिए यही safest तरीका है
-</p>
+  <label class="block mb-2 text-sm">Headline</label>
+  <input id="title" class="w-full p-2 rounded text-black mb-3">
 
-<a href="data/news.json" target="_blank"
-class="block mt-5 bg-red-600 py-2 text-center rounded hover:bg-red-700">
-Open News Database
-</a>
+  <label class="block mb-2 text-sm">Description</label>
+  <textarea id="desc" class="w-full p-2 rounded text-black mb-3"></textarea>
 
+  <label class="block mb-2 text-sm">Image Name (already uploaded)</label>
+  <input id="image" class="w-full p-2 rounded text-black mb-3"
+   placeholder="assets/images/accident.jpg">
+
+  <label class="block mb-2 text-sm">Date</label>
+  <input id="date" type="date" class="w-full p-2 rounded text-black mb-4">
+
+  <button onclick="generate()"
+    class="bg-red-600 w-full py-2 rounded hover:bg-red-700">
+    Generate News Code
+  </button>
+
+  <pre id="output"
+   class="bg-black text-green-400 text-xs p-3 mt-4 rounded overflow-x-auto"></pre>
+
+  <p class="text-xs text-gray-400 mt-3">
+    👉 Copy this code → paste in <b>data/news.json</b>
+  </p>
 </div>
+
+<script>
+function generate() {
+  const t = title.value;
+  const d = desc.value;
+  const i = image.value;
+  const dt = date.value;
+
+  const code = `
+{
+  "id": ${Date.now()},
+  "title": "${t}",
+  "desc": "${d}",
+  "image": "${i}",
+  "date": "${dt}"
+}
+`;
+  output.textContent = code;
+}
+</script>
+
 </body>
 </html>
